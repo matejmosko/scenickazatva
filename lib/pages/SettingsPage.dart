@@ -68,7 +68,10 @@ class _SettingsPageState extends State<SettingsPage> {
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
+        // Bottom inset keeps the last card clear of the gesture bar
+        // (edge-to-edge on Android 15+, targetSdk 35+).
+        padding: EdgeInsets.fromLTRB(
+            16, 16, 16, 16 + MediaQuery.paddingOf(context).bottom),
         child: Column(
           children: [
             Card(

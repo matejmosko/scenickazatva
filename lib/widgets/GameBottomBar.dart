@@ -20,7 +20,10 @@ class GameBottomBar extends StatelessWidget {
           ),
         ],
       ),
-      child: child,
+      // Keep the bar's content clear of the system gesture/navigation bar on
+      // edge-to-edge displays (Android 15+, targetSdk 35+). The padding sits
+      // inside the Container so the background still paints behind the inset.
+      child: SafeArea(top: false, child: child),
     );
   }
 }

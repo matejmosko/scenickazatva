@@ -93,7 +93,10 @@ class GamesListPage extends StatelessWidget {
                   ),
                 )
               : ListView.builder(
-                  padding: const EdgeInsets.all(8),
+                  // Bottom inset keeps the last row clear of the gesture bar
+                  // (edge-to-edge on Android 15+, targetSdk 35+).
+                  padding: EdgeInsets.fromLTRB(
+                      8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
                   itemCount: visible.length,
                   itemBuilder: (context, index) {
                     final game = visible[index];

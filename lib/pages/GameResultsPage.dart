@@ -155,7 +155,10 @@ class _GameResultsPageState extends State<GameResultsPage> {
                           ),
                         )
                       : ListView.builder(
-                          padding: const EdgeInsets.all(8),
+                          // Bottom inset keeps the last row clear of the
+                          // gesture bar (edge-to-edge, targetSdk 35+).
+                          padding: EdgeInsets.fromLTRB(
+                              8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
                           itemCount: sorted.length,
                           itemBuilder: (context, index) {
                             final participant = sorted[index];

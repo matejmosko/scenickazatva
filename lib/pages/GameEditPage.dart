@@ -172,7 +172,10 @@ class _GameEditPageState extends State<GameEditPage> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        // Bottom inset keeps the last field clear of the gesture bar
+        // (edge-to-edge on Android 15+, targetSdk 35+).
+        padding: EdgeInsets.fromLTRB(
+            16, 16, 16, 16 + MediaQuery.paddingOf(context).bottom),
         children: [
           Form(
             key: _formKey,

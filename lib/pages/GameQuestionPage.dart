@@ -131,7 +131,10 @@ class _GameQuestionPageState extends State<GameQuestionPage> {
       final prevQuestion = (index > 0) ? questions[index - 1] : null;
 
       return ListView(
-        padding: const EdgeInsets.symmetric(vertical: 8),
+        // Bottom inset keeps the last card clear of the gesture bar
+        // (edge-to-edge on Android 15+, targetSdk 35+).
+        padding: EdgeInsets.fromLTRB(
+            0, 8, 0, 8 + MediaQuery.paddingOf(context).bottom),
         children: [
           QuestionSummaryCard(
             question: question,
@@ -195,7 +198,10 @@ class _GameQuestionPageState extends State<GameQuestionPage> {
     }
 
     return ListView(
-      padding: const EdgeInsets.all(16),
+      // Bottom inset keeps the last field clear of the gesture bar
+      // (edge-to-edge on Android 15+, targetSdk 35+).
+      padding: EdgeInsets.fromLTRB(
+          16, 16, 16, 16 + MediaQuery.paddingOf(context).bottom),
       children: [
         if (question.description.isNotEmpty)
           Text(

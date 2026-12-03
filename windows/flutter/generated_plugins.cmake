@@ -6,13 +6,13 @@ list(APPEND FLUTTER_PLUGIN_LIST
   app_links
   desktop_webview_auth
   file_selector_windows
+  firebase_core
   firebase_app_check
   firebase_auth
-  firebase_core
   firebase_database
   firebase_storage
-  share_plus
   url_launcher_windows
+  share_plus
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

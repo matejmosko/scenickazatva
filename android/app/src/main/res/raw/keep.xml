@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Resource-shrinker keep rules.
+  R8 resource shrinking only follows static references (XML/code). Resources
+  resolved by name at runtime are invisible to it and get stripped.
+  @mipmap/ic_launcher is passed to AndroidInitializationSettings() in
+  lib/requests/NotificationService.dart and would be removed without this.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@mipmap/ic_launcher" />

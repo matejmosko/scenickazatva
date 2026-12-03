@@ -36,22 +36,14 @@ subprojects {
         }
     }
 
-    val configureAndroid: Project.() -> Unit = {
-        if (extensions.findByName("android") != null) {
-            configure<com.android.build.gradle.BaseExtension> {
-                compileOptions {
-                    sourceCompatibility = JavaVersion.VERSION_17
-                    targetCompatibility = JavaVersion.VERSION_17
+    afterEvaluate {
+        if (plugins.hasPlugin("com.android.library") || plugins.hasPlugin("com.android.application")) {
+            val androidExt = extensions.findByName("android")
+            if (androidExt is com.android.build.api.dsl.CommonExtension) {
+                if (androidExt.compileSdk == null) {
+                    androidExt.compileSdk = 36
                 }
             }
-        }
-    }
-
-    if (state.executed) {
-        configureAndroid()
-    } else {
-        afterEvaluate {
-            configureAndroid()
         }
     }
 }

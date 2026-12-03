@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:scenickazatva_app/requests/WordPressService.dart';
 import 'package:wordpress_client/wordpress_client.dart';
 import 'package:scenickazatva_app/models/Festival.dart';

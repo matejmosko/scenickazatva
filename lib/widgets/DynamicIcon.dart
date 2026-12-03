@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Renders a MaterialIcons glyph from a runtime [codePoint] (e.g. loaded from
 /// the database). Uses [Text] instead of [IconData], because

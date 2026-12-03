@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:scenickazatva_app/models/ColorScheme.dart';
 import 'package:scenickazatva_app/models/Festival.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wordpress_client/wordpress_client.dart' hide Widget, Theme;
 import 'package:scenickazatva_app/models/PostExtension.dart';

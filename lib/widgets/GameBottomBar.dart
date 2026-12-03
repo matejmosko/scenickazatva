@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Standard bottom bar with scaffold background color and top shadow.
 /// Used for quiz navigation bar and live submit bar.

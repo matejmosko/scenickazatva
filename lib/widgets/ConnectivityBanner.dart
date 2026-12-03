@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:scenickazatva_app/requests/ConnectivityService.dart';
 
 /// Temporary overlay banner that appears just above the bottom navigation bar

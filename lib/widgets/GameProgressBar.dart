@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Progress bar with "Zodpovedané X/Y" and "Skóre X/Y" labels.
 class GameProgressBar extends StatelessWidget {

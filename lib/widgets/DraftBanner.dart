@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Orange banner shown for draft games visible only to admins/editors.
 class DraftBanner extends StatelessWidget {

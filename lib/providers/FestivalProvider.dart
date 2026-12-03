@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart'; // Change dart:ui to material for more features
+import 'package:material_ui/material_ui.dart'; // Change dart:ui to material for more features
 import 'package:scenickazatva_app/models/Festival.dart';
 import 'package:scenickazatva_app/models/AppSettings.dart';
 import 'package:scenickazatva_app/models/HivePreferences.dart';

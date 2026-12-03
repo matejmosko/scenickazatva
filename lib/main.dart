@@ -1,7 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+// material_ui ships its own GlobalMaterialLocalizations. Hiding Flutter's
+// avoids an ambiguous-import error and, more importantly, keeps the delegate
+// type-compatible: material_ui's MaterialApp resolves MaterialLocalizations
+// with a typed lookup, so Flutter's delegate would load the wrong type and
+// resolve to null at runtime. (flutter_localizations does not export the
+// MaterialLocalizations class itself, so only the delegate needs hiding.)
+import 'package:flutter_localizations/flutter_localizations.dart'
+    hide GlobalMaterialLocalizations;
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -51,7 +58,6 @@ import 'package:scenickazatva_app/utils/ThemeFactory.dart';
 import 'package:scenickazatva_app/utils/AppLog.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:flutter_quill/flutter_quill.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:app_links/app_links.dart';
 import 'package:scenickazatva_app/utils/DeepLinks.dart';

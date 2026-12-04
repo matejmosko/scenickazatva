@@ -79,6 +79,15 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
+# firebase_ui_oauth 3.0.0 pins flutter_web_auth_2 ^5.1.0, but 6.0.0+ is the
+# release that migrates to Built-in Kotlin (it no longer applies the Kotlin
+# Gradle Plugin itself, which Flutter warns will eventually fail the build).
+# The FlutterWebAuth2.authenticate signature and the FlutterWebAuth2Options
+# fields firebase_ui_oauth passes (httpsHost/httpsPath/useWebview) are unchanged
+# in 6.x, so this override is safe until firebase_ui_oauth relaxes its pin.
+dependency_overrides:
+  flutter_web_auth_2: ^6.1.0
+
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

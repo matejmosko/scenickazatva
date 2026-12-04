@@ -18,7 +18,9 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "sk.panakrala.scenickazatva"
-    compileSdk = 36
+    // flutter_local_notifications compiles against SDK 37; the app must compile
+    // against at least that (compileSdk is backward compatible).
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

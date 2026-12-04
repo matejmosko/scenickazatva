@@ -41,7 +41,17 @@ subprojects {
             val androidExt = extensions.findByName("android")
             if (androidExt is com.android.build.api.dsl.CommonExtension) {
                 if (androidExt.compileSdk == null) {
-                    androidExt.compileSdk = 36
+                    androidExt.compileSdk = 37
+                }
+                // AGP derives compileDebugJavaWithJavac from this extension, so a
+                // plugin's own `compileOptions` (e.g. VERSION_11 in
+                // flutter_web_auth_2) overrides the task-level JavaCompile rule
+                // above, while the Kotlin rule still wins — leaving Java at 11 and
+                // Kotlin at 17. Setting it here (after the plugin's build script,
+                // before AGP wires the task) keeps both on the same target.
+                androidExt.compileOptions.apply {
+                    sourceCompatibility = JavaVersion.VERSION_17
+                    targetCompatibility = JavaVersion.VERSION_17
                 }
             }
         }
